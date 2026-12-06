@@ -18,6 +18,10 @@ const AI_EXAMPLES = [
   'Romantic emotional dramas',
 ]
 
+/**
+ * Multi-dimensional catalog explorer combining natural-language AI query parsing,
+ * format/genre/language/rating/year/runtime filters, sorting, and pagination.
+ */
 export function DiscoverPage({ lockedMediaType }: DiscoverPageProps) {
   const { catalog, searchQuery, setSearchQuery, recommendations } = useCineverse()
 

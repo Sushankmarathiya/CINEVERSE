@@ -11,6 +11,10 @@ interface MovieCardProps {
   compact?: boolean
 }
 
+/**
+ * Interactive poster card with IMDb rating, AI match badge, and hover action controls
+ * (trailer preview, watchlist toggle, and quick-details modal).
+ */
 export function MovieCard({ movie, matchScore, reason, compact = false }: MovieCardProps) {
   const { isInWatchlist, toggleWatchlist, openMoviePage, openQuickModal, openTrailer } =
     useCineverse()

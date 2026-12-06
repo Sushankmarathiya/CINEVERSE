@@ -4,6 +4,10 @@ import { ExternalLink, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
 import { useCineverse } from '../context/CineverseContext'
 import { CinematicImage } from './CinematicImage'
 
+/**
+ * Interactive widescreen trailer preview modal featuring animated backdrop playback,
+ * storyboard captions, playback controls, and external YouTube link.
+ */
 export function TrailerModal() {
   const { catalog, trailerMovieId, openTrailer, openMoviePage } = useCineverse()
   const [playing, setPlaying] = useState(true)

@@ -17,6 +17,7 @@ import { ProfilePage } from './pages/ProfilePage'
 import { TasteAnalyticsPage } from './pages/TasteAnalyticsPage'
 import { WatchlistPage } from './pages/WatchlistPage'
 
+/** Renders the active page inside the persistent navbar + sidebar layout and global modals. */
 function CineverseShell() {
   const { activePage } = useCineverse()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -84,6 +85,7 @@ function CineverseShell() {
   )
 }
 
+/** Root application component wrapping the shell in CineverseProvider. */
 export default function App() {
   return (
     <CineverseProvider>

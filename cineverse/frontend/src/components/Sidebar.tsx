@@ -52,6 +52,7 @@ const NAV_GROUPS: Array<{
   },
 ]
 
+/** Shared navigation menu and Taste DNA card rendered inside desktop and mobile sidebars. */
 function SidebarContent({ onSelect }: { onSelect?: () => void }) {
   const { activePage, setActivePage, setOnboardingOpen, tasteDna } = useCineverse()
 
@@ -120,6 +121,7 @@ function SidebarContent({ onSelect }: { onSelect?: () => void }) {
   )
 }
 
+/** Responsive navigation sidebar: sticky on desktop and slide-over drawer on mobile. */
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   return (
     <>

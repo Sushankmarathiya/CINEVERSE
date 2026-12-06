@@ -8,6 +8,7 @@ interface WatchlistPageProps {
   initialTab?: 'watchlist' | 'collections' | 'history'
 }
 
+/** Personal library page organizing saved watchlist titles, custom collections, and watch history. */
 export function WatchlistPage({ initialTab = 'watchlist' }: WatchlistPageProps) {
   const {
     catalog,

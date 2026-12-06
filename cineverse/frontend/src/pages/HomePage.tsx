@@ -7,6 +7,7 @@ import { useCineverse } from '../context/CineverseContext'
 import type { GenreType } from '../types/movie'
 import { getSimilarMovies } from '../utils/recommendations'
 
+/** Main dashboard displaying the cycling hero banner, genre filter, and 9 curated carousels. */
 export function HomePage() {
   const {
     catalog,

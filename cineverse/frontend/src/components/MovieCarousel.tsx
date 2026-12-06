@@ -16,6 +16,7 @@ interface MovieCarouselProps {
   onSeeAll?: () => void
 }
 
+/** Horizontally scrollable movie row with smooth prev/next controls and optional "Explore all" link. */
 export function MovieCarousel({ title, subtitle, items, onSeeAll }: MovieCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
 

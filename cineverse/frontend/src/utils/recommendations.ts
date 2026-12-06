@@ -8,6 +8,7 @@ import type {
   WatchHistoryEntry,
 } from '../types/movie'
 
+/** Aggregated user interactions and preferences consumed by the recommendation engine. */
 export interface UserSignals {
   preferences: UserPreferences
   watchlist: string[]
@@ -17,6 +18,10 @@ export interface UserSignals {
   feedback: FeedbackEntry[]
 }
 
+/**
+ * Curated co-watch / taste-cluster adjacency map simulating collaborative filtering peers
+ * in a client-side environment (ordered by affinity strength).
+ */
 const COLLABORATIVE_CLUSTERS: Record<string, string[]> = {
   interstellar: ['arrival', 'inception', 'blade-runner-2049', 'ex-machina', 'dark', 'dune-part-two'],
   inception: ['interstellar', 'the-dark-knight', 'severance', 'dark', 'ex-machina', 'the-matrix'],
@@ -50,6 +55,10 @@ const COLLABORATIVE_CLUSTERS: Record<string, string[]> = {
   'stranger-things': ['dark', 'get-out', 'spiderverse'],
 }
 
+/**
+ * Converts a movie's metadata (genres, moods, keywords, director, language, cast)
+ * into a weighted sparse feature vector for cosine similarity scoring.
+ */
 function getMovieTokens(movie: Movie): Map<string, number> {
   const weights = new Map<string, number>()
   const add = (token: string, weight: number) => {
@@ -67,6 +76,7 @@ function getMovieTokens(movie: Movie): Map<string, number> {
   return weights
 }
 
+/** Computes cosine similarity in [0, 1] between two sparse weighted token maps. */
 function cosineSimilarity(a: Map<string, number>, b: Map<string, number>): number {
   let dot = 0
   let normA = 0
@@ -88,6 +98,10 @@ function durationMatches(runtime: number, pref: UserPreferences['preferredDurati
   return runtime > 140
 }
 
+/**
+ * Ranks catalog titles using a hybrid of content-based cosine similarity and
+ * collaborative peer-cluster overlap, then generates human-readable explanations.
+ */
 export function computeHybridRecommendations(
   catalog: Movie[],
   signals: UserSignals,
@@ -257,6 +271,10 @@ export function computeHybridRecommendations(
   return results.sort((a, b) => b.score - a.score)
 }
 
+/**
+ * Returns the closest catalog titles to a given target using content vector
+ * similarity combined with a collaborative cluster peer boost.
+ */
 export function getSimilarMovies(target: Movie, catalog: Movie[], limit = 6): Movie[] {
   const targetTokens = getMovieTokens(target)
   const peers = new Set(COLLABORATIVE_CLUSTERS[target.id] ?? [])
@@ -278,6 +296,10 @@ export interface ParsedAiSearch {
   interpretation: string[]
 }
 
+/**
+ * Parses natural-language queries (anchor titles, release-year bounds, genre aliases,
+ * and mood/twist cues) into ranked catalog matches and transparent query signals.
+ */
 export function runAiNaturalSearch(query: string, catalog: Movie[]): ParsedAiSearch {
   const q = query.toLowerCase().trim()
   if (!q) {
@@ -396,6 +418,10 @@ export interface TasteDnaSummary {
   topDecade: string
 }
 
+/**
+ * Aggregates watch history, ratings, watchlist, and onboarding preferences into
+ * genre, decade, language, and mood distributions for the Taste Analytics dashboard.
+ */
 export function computeTasteDna(catalog: Movie[], signals: UserSignals): TasteDnaSummary {
   const catalogById = new Map(catalog.map((m) => [m.id, m]))
   const engagedIds = new Set<string>([

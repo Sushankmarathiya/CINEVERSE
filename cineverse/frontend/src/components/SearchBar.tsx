@@ -3,6 +3,10 @@ import { Search, Sparkles, X, ArrowRight } from 'lucide-react'
 import { useCineverse } from '../context/CineverseContext'
 import { CinematicImage } from './CinematicImage'
 
+/**
+ * Global search input with instant dropdown title matching and direct handoff
+ * to natural-language AI discovery on submission.
+ */
 export function SearchBar({ className = '' }: { className?: string }) {
   const { catalog, searchQuery, setSearchQuery, setActivePage, openMoviePage } = useCineverse()
   const [focused, setFocused] = useState(false)

@@ -16,6 +16,7 @@ import {
 import { useCineverse } from '../context/CineverseContext'
 import { CinematicImage } from './CinematicImage'
 
+/** Quick-view modal presenting AI match rationale, cast, rating/like controls, and trailer launch. */
 export function MovieDetailsModal() {
   const {
     catalog,

@@ -1,5 +1,6 @@
 import type { GenreType, MoodType, Movie } from '../types/movie'
 
+/** Master list of selectable genres across filters and onboarding. */
 export const ALL_GENRES: GenreType[] = [
   'Action',
   'Adventure',
@@ -16,6 +17,7 @@ export const ALL_GENRES: GenreType[] = [
   'Crime',
 ]
 
+/** Mood definitions paired with UI taglines and accent colors. */
 export const ALL_MOODS: Array<{
   mood: MoodType
   tagline: string
@@ -33,6 +35,7 @@ export const ALL_MOODS: Array<{
   { mood: 'Something Different', tagline: 'Genre-defying & wildly original cinema', accent: '#FF5C5C' },
 ]
 
+/** Curated seed catalog of movies and TV series with metadata, cast, and reviews. */
 export const MOVIES: Movie[] = [
   {
     id: 'dune-part-two',

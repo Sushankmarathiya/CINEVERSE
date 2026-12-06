@@ -11,6 +11,10 @@ import {
 import { CinematicImage } from '../components/CinematicImage'
 import { useCineverse } from '../context/CineverseContext'
 
+/**
+ * Personalized hybrid feed exposing live content-vs-collaborative weight tuning,
+ * match rationale breakdowns, and feedback controls to refine recommendations.
+ */
 export function ForYouPage() {
   const {
     recommendations,

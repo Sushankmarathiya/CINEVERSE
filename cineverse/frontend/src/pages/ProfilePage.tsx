@@ -12,6 +12,7 @@ import {
 import { CinematicImage } from '../components/CinematicImage'
 import { useCineverse } from '../context/CineverseContext'
 
+/** User profile page with editable bio/region, taste summary cards, and activity shortcuts. */
 export function ProfilePage() {
   const {
     catalog,

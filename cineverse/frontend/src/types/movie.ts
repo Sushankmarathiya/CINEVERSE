@@ -1,5 +1,7 @@
+/** Supported catalog item categories. */
 export type MediaType = 'movie' | 'tv'
 
+/** Canonical genres used for filtering, taste vectors, and analytics. */
 export type GenreType =
   | 'Action'
   | 'Adventure'
@@ -15,6 +17,7 @@ export type GenreType =
   | 'Documentary'
   | 'Crime'
 
+/** Viewer moods used by the Mood Discovery engine and item metadata. */
 export type MoodType =
   | 'Happy'
   | 'Romantic'
@@ -27,6 +30,7 @@ export type MoodType =
   | 'Mind-Blowing'
   | 'Something Different'
 
+/** Top-level route identifiers handled by the application shell. */
 export type PageId =
   | 'home'
   | 'discover'
@@ -55,6 +59,7 @@ export interface MovieReview {
   helpful: number
 }
 
+/** Core catalog entry representing either a feature film or a TV series. */
 export interface Movie {
   id: string
   title: string
@@ -86,6 +91,7 @@ export interface Movie {
   reviews: MovieReview[]
 }
 
+/** User-created themed list of saved catalog IDs. */
 export interface WatchlistCollection {
   id: string
   name: string
@@ -94,6 +100,7 @@ export interface WatchlistCollection {
   createdAt: string
 }
 
+/** Explicit recommendation-tuning signals submitted by the user. */
 export type FeedbackType =
   | 'more_like_this'
   | 'not_interested'
@@ -113,6 +120,7 @@ export interface WatchHistoryEntry {
   progress: number
 }
 
+/** Explicit and implicit taste preferences calibrated during onboarding. */
 export interface UserPreferences {
   favoriteGenres: GenreType[]
   favoriteActors: string[]
@@ -132,6 +140,7 @@ export interface UserProfile {
   region: string
 }
 
+/** Scored recommendation entry pairing a title with match breakdown and rationale. */
 export interface RecommendationResult {
   movie: Movie
   score: number
@@ -141,6 +150,7 @@ export interface RecommendationResult {
   reasonTags: string[]
 }
 
+/** Relative percentage weights (0–100) balancing content vs. collaborative scoring. */
 export interface RecommendationWeights {
   contentWeight: number
   collaborativeWeight: number

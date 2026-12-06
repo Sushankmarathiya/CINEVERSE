@@ -3,6 +3,7 @@ import { GitCompareArrows, Star, X } from 'lucide-react'
 import { useCineverse } from '../context/CineverseContext'
 import { CinematicImage } from './CinematicImage'
 
+/** Side-by-side comparison modal letting users contrast two catalog titles across key metrics. */
 export function CompareModal() {
   const {
     catalog,

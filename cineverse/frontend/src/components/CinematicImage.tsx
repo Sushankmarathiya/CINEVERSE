@@ -9,6 +9,10 @@ interface CinematicImageProps {
   priority?: boolean
 }
 
+/**
+ * Displays a movie poster or backdrop image with a radial-gradient editorial fallback
+ * derived from the title's color palette when remote artwork is loading or unavailable.
+ */
 export function CinematicImage({
   movie,
   variant,

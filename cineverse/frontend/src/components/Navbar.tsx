@@ -13,6 +13,7 @@ interface NavbarProps {
   onToggleMobileMenu: () => void
 }
 
+/** Sticky top navigation bar housing brand navigation, AI search, and quick tools. */
 export function Navbar({ onToggleMobileMenu }: NavbarProps) {
   const {
     activePage,

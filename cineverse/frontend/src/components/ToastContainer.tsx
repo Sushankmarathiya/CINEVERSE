@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2 } from 'lucide-react'
 import { useCineverse } from '../context/CineverseContext'
 
+/** Floating bottom-right toast stack displaying transient feedback notifications. */
 export function ToastContainer() {
   const { toasts } = useCineverse()
 

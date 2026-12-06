@@ -20,6 +20,10 @@ import { MovieCarousel } from '../components/MovieCarousel'
 import { useCineverse } from '../context/CineverseContext'
 import { getSimilarMovies } from '../utils/recommendations'
 
+/**
+ * Full title details page featuring backdrop hero, watchlist/collection actions,
+ * AI match breakdown, cast grid, similar titles carousel, and community reviews.
+ */
 export function MovieDetailsPage() {
   const {
     catalog,

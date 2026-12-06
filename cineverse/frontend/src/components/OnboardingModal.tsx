@@ -32,6 +32,10 @@ const POPULAR_DIRECTORS = [
 
 const LANGUAGES = ['English', 'Korean', 'Japanese', 'German', 'Spanish', 'French']
 
+/**
+ * 4-step taste calibration wizard collecting genre, talent, format, and anchor-title
+ * preferences to seed the hybrid recommendation engine.
+ */
 export function OnboardingModal() {
   const {
     catalog,

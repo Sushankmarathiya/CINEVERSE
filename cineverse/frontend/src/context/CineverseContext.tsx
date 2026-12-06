@@ -88,6 +88,7 @@ interface CineverseContextValue {
   toasts: ToastMessage[]
 }
 
+/** LocalStorage key for persisting user state across browser sessions. */
 const STORAGE_KEY = 'cineverse_state_v1'
 
 const DEFAULT_PREFERENCES: UserPreferences = {
@@ -154,6 +155,7 @@ interface PersistedState {
   customReviews: Record<string, MovieReview[]>
 }
 
+/** Hydrates persisted user state from localStorage, falling back to seeded defaults. */
 function loadState(): PersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -211,6 +213,10 @@ function loadState(): PersistedState {
 
 const CineverseContext = createContext<CineverseContextValue | null>(null)
 
+/**
+ * Global state provider for CINEVERSE: manages navigation, modal overlays,
+ * localStorage persistence, and live AI recommendation / Taste DNA computation.
+ */
 export function CineverseProvider({ children }: { children: ReactNode }) {
   const [persisted, setPersisted] = useState<PersistedState>(() => loadState())
   const [activePage, setActivePageState] = useState<PageId>('home')
@@ -242,6 +248,7 @@ export function CineverseProvider({ children }: { children: ReactNode }) {
     }, 3000)
   }
 
+  // Prepend user-authored reviews to the static catalog reviews
   const catalog = useMemo(() => {
     return MOVIES.map((m) => ({
       ...m,
@@ -549,6 +556,7 @@ export function CineverseProvider({ children }: { children: ReactNode }) {
   )
 }
 
+/** Hook to access CINEVERSE catalog, user state, and recommendation actions. */
 export function useCineverse() {
   const ctx = useContext(CineverseContext)
   if (!ctx) throw new Error('useCineverse must be used inside CineverseProvider')

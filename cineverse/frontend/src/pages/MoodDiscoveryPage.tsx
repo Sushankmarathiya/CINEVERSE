@@ -7,6 +7,7 @@ import { useCineverse } from '../context/CineverseContext'
 import { ALL_MOODS } from '../data/movies'
 import type { GenreType, MoodType } from '../types/movie'
 
+/** Mood-driven discovery view allowing users to pair a viewer mood with an optional genre filter. */
 export function MoodDiscoveryPage() {
   const { catalog, recommendations } = useCineverse()
   const [selectedMood, setSelectedMood] = useState<MoodType>('Mind-Blowing')

@@ -4,6 +4,10 @@ import { Bookmark, Check, Clock, Info, Play, Sparkles, Star } from 'lucide-react
 import { useCineverse } from '../context/CineverseContext'
 import { CinematicImage } from './CinematicImage'
 
+/**
+ * Full-bleed featured hero banner cycling through the user's top 4 AI-matched titles
+ * with trailer, watchlist, and quick-info actions.
+ */
 export function HeroSection() {
   const {
     recommendations,

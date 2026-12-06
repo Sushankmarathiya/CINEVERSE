@@ -7,6 +7,7 @@ interface GenreFilterProps {
   genres?: GenreType[]
 }
 
+/** Horizontally scrollable pill selector for filtering views by genre. */
 export function GenreFilter({
   selected,
   onChange,

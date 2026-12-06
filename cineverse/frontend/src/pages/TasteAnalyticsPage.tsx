@@ -19,6 +19,7 @@ import { useCineverse } from '../context/CineverseContext'
 
 const DNA_COLORS = ['#E50914', '#FF5C5C', '#3B82F6', '#8B5CF6', '#10B981', '#F59E0B']
 
+/** Interactive Taste DNA dashboard visualizing genre, mood, decade, and language charts via Recharts. */
 export function TasteAnalyticsPage() {
   const { tasteDna, setActivePage, setOnboardingOpen } = useCineverse()
 
